@@ -20,7 +20,7 @@ fuentes, medir su calidad contra una verdad conocida y mantener su historial con
 
 - [x] **Parte 01** — [Cédula ecuatoriana: validación y generación módulo 10](docs/01-cedula-modulo-10.md)
 - [x] **Parte 02** — [Datos sintéticos de 5 instituciones con errores controlados](docs/02-datos-sinteticos.md)
-- [ ] Parte 03 — Capas bronze y silver en DuckDB: carga y normalización
+- [x] **Parte 03** — [Capas bronze y silver en DuckDB: carga y normalización](docs/03-bronze-silver-duckdb.md)
 - [ ] Parte 04 — Reglas deterministas para los casos fáciles
 - [ ] Parte 05 — Modelo probabilístico con Splink (Fellegi-Sunter + EM)
 - [ ] Parte 06 — Clustering con restricción cannot-link y cola de revisión
@@ -34,5 +34,7 @@ fuentes, medir su calidad contra una verdad conocida y mantener su historial con
 python -m venv .venv && source .venv/bin/activate   # en Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
 python -m golden_record.generate
+python -m golden_record.pipeline --lote 1
+python -m golden_record.pipeline --lote 2
 pytest
 ```

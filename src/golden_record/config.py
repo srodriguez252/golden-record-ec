@@ -8,6 +8,8 @@ RUTA_BASE = Path(__file__).resolve().parents[2]
 DATA_DIR = RUTA_BASE / "data"
 RAW_DIR = DATA_DIR / "raw"            # archivos tal como los entrega cada institución
 VERDAD_DIR = DATA_DIR / "verdad"      # verdad conocida: NUNCA la lee el pipeline, solo evaluate
+DB_PATH = DATA_DIR / "golden_record.duckdb"   # base DuckDB con los esquemas bronze, silver y gold
+
 
 SEMILLA = 42   # misma semilla = mismos datos y mismos resultados en cada ejecución
 N_PERSONAS = 20_000
