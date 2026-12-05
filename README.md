@@ -19,7 +19,7 @@ fuentes, medir su calidad contra una verdad conocida y mantener su historial con
 ## Hoja de ruta
 
 - [x] **Parte 01** — [Cédula ecuatoriana: validación y generación módulo 10](docs/01-cedula-modulo-10.md)
-- [ ] Parte 02 — Datos sintéticos de 5 instituciones con errores controlados
+- [x] **Parte 02** — [Datos sintéticos de 5 instituciones con errores controlados](docs/02-datos-sinteticos.md)
 - [ ] Parte 03 — Capas bronze y silver en DuckDB: carga y normalización
 - [ ] Parte 04 — Reglas deterministas para los casos fáciles
 - [ ] Parte 05 — Modelo probabilístico con Splink (Fellegi-Sunter + EM)
@@ -33,5 +33,6 @@ fuentes, medir su calidad contra una verdad conocida y mantener su historial con
 ```bash
 python -m venv .venv && source .venv/bin/activate   # en Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
+python -m golden_record.generate
 pytest
 ```
