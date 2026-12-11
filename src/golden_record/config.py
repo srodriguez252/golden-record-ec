@@ -9,6 +9,7 @@ DATA_DIR = RUTA_BASE / "data"
 RAW_DIR = DATA_DIR / "raw"            # archivos tal como los entrega cada institución
 VERDAD_DIR = DATA_DIR / "verdad"      # verdad conocida: NUNCA la lee el pipeline, solo evaluate
 DB_PATH = DATA_DIR / "golden_record.duckdb"   # base DuckDB con los esquemas bronze, silver y gold
+MODELOS_DIR = RUTA_BASE / "modelos"  # modelo Splink entrenado (JSON) y gráfico de pesos
 
 
 SEMILLA = 42   # misma semilla = mismos datos y mismos resultados en cada ejecución

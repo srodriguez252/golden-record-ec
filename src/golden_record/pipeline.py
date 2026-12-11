@@ -1,4 +1,6 @@
-"""Orquesta un lote: bronze -> silver -> reglas deterministas. Cada parte le agrega una etapa
+"""Orquesta un lote: bronze -> silver -> reglas deterministas -> Splink
+
+Cada parte le agrega una etapa
 
 Uso:
     python -m golden_record.pipeline --lote 1
@@ -9,7 +11,7 @@ from __future__ import annotations
 import argparse
 import time
 
-from . import bronze, db, deterministic, silver
+from . import bronze, config as cfg, db, deterministic, probabilistic, silver
 
 
 def _paso(texto: str) -> float:
@@ -32,6 +34,10 @@ def ejecutar(lote_id: int) -> dict:
     _paso("Reglas deterministas")
     informe["deterministas"] = deterministic.generar_pares(con)
     print(f"  {informe['deterministas']}")
+
+    _paso("Splink: entrenamiento EM y predicción")
+    informe["splink"] = probabilistic.entrenar_y_predecir(con, lote_id, cfg.MODELOS_DIR)
+    print(f"  {informe['splink']}")
 
     con.close()
     print(f"\nLote {lote_id} listo en {time.perf_counter() - t:.1f} s")

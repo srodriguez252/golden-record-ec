@@ -22,7 +22,7 @@ fuentes, medir su calidad contra una verdad conocida y mantener su historial con
 - [x] **Parte 02** — [Datos sintéticos de 5 instituciones con errores controlados](docs/02-datos-sinteticos.md)
 - [x] **Parte 03** — [Capas bronze y silver en DuckDB: carga y normalización](docs/03-bronze-silver-duckdb.md)
 - [x] **Parte 04** — [Reglas deterministas para los casos fáciles](docs/04-reglas-deterministas.md)
-- [ ] Parte 05 — Modelo probabilístico con Splink (Fellegi-Sunter + EM)
+- [x] **Parte 05** — [Modelo probabilístico con Splink (Fellegi-Sunter + EM)](docs/05-splink-probabilistico.md)
 - [ ] Parte 06 — Clustering con restricción cannot-link y cola de revisión
 - [ ] Parte 07 — Golden record: supervivencia, IDs estables y SCD Tipo 2
 - [ ] Parte 08 — Evaluación contra la verdad conocida y reportes
