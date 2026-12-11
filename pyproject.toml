@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "golden-record-ec"
-version = "0.5.0"
+version = "0.6.0"
 description = "Golden record de ciudadanos: deduplicación y resolución de entidades"
 requires-python = ">=3.11"
 dependencies = [

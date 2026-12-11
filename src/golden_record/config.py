@@ -10,6 +10,7 @@ RAW_DIR = DATA_DIR / "raw"            # archivos tal como los entrega cada insti
 VERDAD_DIR = DATA_DIR / "verdad"      # verdad conocida: NUNCA la lee el pipeline, solo evaluate
 DB_PATH = DATA_DIR / "golden_record.duckdb"   # base DuckDB con los esquemas bronze, silver y gold
 MODELOS_DIR = RUTA_BASE / "modelos"  # modelo Splink entrenado (JSON) y gráfico de pesos
+REPORTES_DIR = RUTA_BASE / "reportes"  # cola de revisión y casos escalados (CSV)
 
 
 SEMILLA = 42   # misma semilla = mismos datos y mismos resultados en cada ejecución
@@ -67,3 +68,11 @@ FUENTES: dict[str, dict] = {
                     "fecha_dia_mes": 0.03, "direccion_distinta": 0.40, "telefono_distinto": 0.40},
     },
 }
+
+
+# ---------------------------------------------------------------------------
+# Umbrales de decisión sobre la probabilidad de Splink
+# ---------------------------------------------------------------------------
+UMBRAL_AUTO_MATCH = 0.95    # >= : se enlaza automáticamente
+UMBRAL_REVISION = 0.50      # [UMBRAL_REVISION, UMBRAL_AUTO_MATCH) : cola de revisión manual
+TASA_ERROR_REVISOR = 0.02   # el revisor simulado se equivoca en el 2 % de los pares

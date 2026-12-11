@@ -1,17 +1,17 @@
-"""Orquesta un lote: bronze -> silver -> reglas deterministas -> Splink
-
-Cada parte le agrega una etapa
+"""Orquesta un lote: bronze -> silver -> reglas deterministas -> Splink -> clusters
+-> cola de revisión. Cada parte le agrega una etapa
 
 Uso:
-    python -m golden_record.pipeline --lote 1
-    python -m golden_record.pipeline --lote 2
+    python -m golden_record.pipeline --lote 1 --simular-revision
+    python -m golden_record.pipeline --lote 2 --simular-revision
 """
 from __future__ import annotations
 
 import argparse
 import time
 
-from . import bronze, config as cfg, db, deterministic, probabilistic, silver
+from . import bronze, config as cfg, db, deterministic, linking, probabilistic
+from . import revisor_simulado, silver
 
 
 def _paso(texto: str) -> float:
@@ -19,7 +19,7 @@ def _paso(texto: str) -> float:
     return time.perf_counter()
 
 
-def ejecutar(lote_id: int) -> dict:
+def ejecutar(lote_id: int, simular_revision: bool = False) -> dict:
     con = db.conectar()
     informe: dict = {"lote_id": lote_id}
 
@@ -39,16 +39,44 @@ def ejecutar(lote_id: int) -> dict:
     informe["splink"] = probabilistic.entrenar_y_predecir(con, lote_id, cfg.MODELOS_DIR)
     print(f"  {informe['splink']}")
 
+    _paso("Clustering con restricción cannot-link y cola de revisión")
+    auto, bloqueadas = linking.clusters(con)
+    cola = linking.construir_cola_revision(con, lote_id, auto, bloqueadas)
+    cfg.REPORTES_DIR.mkdir(parents=True, exist_ok=True)
+    cola.to_csv(cfg.REPORTES_DIR / f"cola_revision_lote_{lote_id}.csv", index=False)
+    informe["clusters_auto"] = auto.cluster_id.nunique()
+    informe["cola_revision"] = {"pares_pendientes": len(cola),
+                                "por_motivo": cola.motivo.value_counts().to_dict()}
+    print(f"  {informe['clusters_auto']:,} grupos; {len(cola):,} pares a revisión manual "
+          f"{informe['cola_revision']['por_motivo']}")
+
+    if simular_revision:
+        _paso(f"Revisión manual (simulada con {cfg.TASA_ERROR_REVISOR:.0%} de error humano)")
+        informe["cola_revision"]["decisiones"] = revisor_simulado.resolver_cola(con, cola, lote_id)
+        print(f"  {informe['cola_revision']['decisiones']}")
+
+    final, bloqueadas_final = linking.clusters(con)
+    escalados = bloqueadas_final[bloqueadas_final.metodo == "REVISION"]
+    escalados.to_csv(cfg.REPORTES_DIR / f"escalados_correccion_cedula_lote_{lote_id}.csv",
+                     index=False)
+    informe["clusters_final"] = final.cluster_id.nunique()
+    informe["escalados_correccion_cedula"] = len(escalados)
+    print(f"  {informe['clusters_final']:,} grupos finales; "
+          f"{len(escalados)} casos escalados a corrección de cédula")
+
     con.close()
-    print(f"\nLote {lote_id} listo en {time.perf_counter() - t:.1f} s")
+    print(f"\nLote {lote_id} listo en {time.perf_counter() - t:.0f} s. "
+          f"Cola de revisión en {cfg.REPORTES_DIR}")
     return informe
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Pipeline de golden record de ciudadanos")
     parser.add_argument("--lote", type=int, required=True, choices=[1, 2])
+    parser.add_argument("--simular-revision", action="store_true",
+                        help="resuelve la cola de revisión con un revisor simulado")
     args = parser.parse_args()
-    ejecutar(args.lote)
+    ejecutar(args.lote, args.simular_revision)
 
 
 if __name__ == "__main__":

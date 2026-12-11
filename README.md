@@ -23,7 +23,7 @@ fuentes, medir su calidad contra una verdad conocida y mantener su historial con
 - [x] **Parte 03** — [Capas bronze y silver en DuckDB: carga y normalización](docs/03-bronze-silver-duckdb.md)
 - [x] **Parte 04** — [Reglas deterministas para los casos fáciles](docs/04-reglas-deterministas.md)
 - [x] **Parte 05** — [Modelo probabilístico con Splink (Fellegi-Sunter + EM)](docs/05-splink-probabilistico.md)
-- [ ] Parte 06 — Clustering con restricción cannot-link y cola de revisión
+- [x] **Parte 06** — [Clustering con restricción cannot-link y cola de revisión](docs/06-clustering-cannot-link-revision.md)
 - [ ] Parte 07 — Golden record: supervivencia, IDs estables y SCD Tipo 2
 - [ ] Parte 08 — Evaluación contra la verdad conocida y reportes
 - [ ] Parte 09 — Resultados finales y conclusiones
@@ -34,7 +34,7 @@ fuentes, medir su calidad contra una verdad conocida y mantener su historial con
 python -m venv .venv && source .venv/bin/activate   # en Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
 python -m golden_record.generate
-python -m golden_record.pipeline --lote 1
-python -m golden_record.pipeline --lote 2
+python -m golden_record.pipeline --lote 1 --simular-revision
+python -m golden_record.pipeline --lote 2 --simular-revision
 pytest
 ```
