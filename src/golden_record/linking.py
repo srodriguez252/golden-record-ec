@@ -105,7 +105,7 @@ def construir_aristas(con: duckdb.DuckDBPyConnection,
         FROM base b
         ANTI JOIN gold.decisiones_revision d
           ON d.record_id_l = b.record_id_l AND d.record_id_r = b.record_id_r
-         AND d.decision = 'DISTINTA'
+          AND d.decision = 'DISTINTA' AND {str(incluir_revision).lower()}
         GROUP BY ALL
     """).df()
 
