@@ -1,5 +1,5 @@
 """Orquesta un lote: bronze -> silver -> reglas deterministas -> Splink -> clusters
--> cola de revisión. Cada parte le agrega una etapa
+-> cola de revisión -> golden record SCD Tipo 2. Cada parte le agrega una etapa
 
 Uso:
     python -m golden_record.pipeline --lote 1 --simular-revision
@@ -10,7 +10,7 @@ from __future__ import annotations
 import argparse
 import time
 
-from . import bronze, config as cfg, db, deterministic, linking, probabilistic
+from . import bronze, config as cfg, db, deterministic, golden, linking, probabilistic
 from . import revisor_simulado, silver
 
 
@@ -63,6 +63,10 @@ def ejecutar(lote_id: int, simular_revision: bool = False) -> dict:
     informe["escalados_correccion_cedula"] = len(escalados)
     print(f"  {informe['clusters_final']:,} grupos finales; "
           f"{len(escalados)} casos escalados a corrección de cédula")
+
+    _paso("Golden record: supervivencia, IDs estables y SCD Tipo 2")
+    informe["golden"] = golden.actualizar(con, final, lote_id, cfg.FECHA_PROCESO_LOTE[lote_id])
+    print(f"  {informe['golden']}")
 
     con.close()
     print(f"\nLote {lote_id} listo en {time.perf_counter() - t:.0f} s. "

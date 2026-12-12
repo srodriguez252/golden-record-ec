@@ -1,5 +1,6 @@
 """Conexión a DuckDB, esquemas de la arquitectura medallion y funciones auxiliares"""
 from __future__ import annotations
+from pathlib import Path
 
 import duckdb
 
@@ -9,7 +10,8 @@ from . import config as cfg
 ESQUEMAS = ("bronze", "silver", "gold")
 
 
-def conectar(ruta=cfg.DB_PATH) -> duckdb.DuckDBPyConnection:
+def conectar(ruta: Path | None = None) -> duckdb.DuckDBPyConnection:
+    ruta = ruta or cfg.DB_PATH   # se lee al llamar, así los tests pueden cambiar cfg.DB_PATH
     ruta.parent.mkdir(parents=True, exist_ok=True)
     con = duckdb.connect(str(ruta))
     con.execute("SET enable_progress_bar = false")

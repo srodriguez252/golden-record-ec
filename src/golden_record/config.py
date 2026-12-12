@@ -76,3 +76,10 @@ FUENTES: dict[str, dict] = {
 UMBRAL_AUTO_MATCH = 0.95    # >= : se enlaza automáticamente
 UMBRAL_REVISION = 0.50      # [UMBRAL_REVISION, UMBRAL_AUTO_MATCH) : cola de revisión manual
 TASA_ERROR_REVISOR = 0.02   # el revisor simulado se equivoca en el 2 % de los pares
+
+
+# Prioridad de fuentes para desempatar la supervivencia de atributos de identidad
+PRIORIDAD_FUENTE = {"RC": 1, "IESS": 2, "MINEDEC": 3, "MTDH": 4, "MSP": 5}
+
+# Fecha de proceso de cada lote: inicio de vigencia de las versiones SCD Tipo 2
+FECHA_PROCESO_LOTE = {1: date(2025, 7, 1), 2: date(2026, 1, 1)}
