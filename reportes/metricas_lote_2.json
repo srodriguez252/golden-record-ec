@@ -1,0 +1,224 @@
+{
+  "lote_id": 2,
+  "bronze_registros_lote": 6823,
+  "silver": {
+    "registros": 55262,
+    "sin_cedula": 2187,
+    "cedula_invalida_o_nula": 3495,
+    "sin_fecha": 0
+  },
+  "deterministas": {
+    "D1_cedula_y_fecha": 51552,
+    "D2_cedula_y_nombre": 1744
+  },
+  "splink": {
+    "pares_evaluados": 63187,
+    "lambda": 3.9720954386563925e-05
+  },
+  "clusters_auto": 19813,
+  "cola_revision": {
+    "pares_pendientes": 122,
+    "por_motivo": {
+      "conflicto de cédulas ancla": 85,
+      "probabilidad en franja dudosa": 37
+    },
+    "decisiones": {
+      "DISTINTA": 106,
+      "MISMA_PERSONA": 16
+    },
+    "escalados_correccion_cedula": 4
+  },
+  "clusters_final": 19807,
+  "golden": {
+    "golden_activos": 19807,
+    "ACTUALIZADO": 3407,
+    "NUEVO": 847,
+    "DIVIDIDO": 6
+  },
+  "metricas": {
+    "1_solo_deterministas": {
+      "precision": 1.0,
+      "recall": 0.8638,
+      "f1": 0.9269,
+      "pares_reales": 61793,
+      "pares_predichos": 53378,
+      "verdaderos_positivos": 53378,
+      "falsos_positivos": 0,
+      "falsos_negativos": 8415,
+      "personas": 19802,
+      "clusters": 23282,
+      "personas_resueltas_perfectamente": 0.8357
+    },
+    "2a_splink_sin_restriccion": {
+      "precision": 0.9825,
+      "recall": 0.9992,
+      "f1": 0.9908,
+      "pares_reales": 61793,
+      "pares_predichos": 62843,
+      "verdaderos_positivos": 61746,
+      "falsos_positivos": 1097,
+      "falsos_negativos": 47,
+      "personas": 19802,
+      "clusters": 19693,
+      "personas_resueltas_perfectamente": 0.986
+    },
+    "2_deterministas_mas_splink": {
+      "precision": 0.9995,
+      "recall": 0.9993,
+      "f1": 0.9994,
+      "pares_reales": 61793,
+      "pares_predichos": 61778,
+      "verdaderos_positivos": 61747,
+      "falsos_positivos": 31,
+      "falsos_negativos": 46,
+      "personas": 19802,
+      "clusters": 19813,
+      "personas_resueltas_perfectamente": 0.9983
+    },
+    "3_con_revision_manual": {
+      "precision": 0.9996,
+      "recall": 0.9995,
+      "f1": 0.9995,
+      "pares_reales": 61793,
+      "pares_predichos": 61787,
+      "verdaderos_positivos": 61760,
+      "falsos_positivos": 27,
+      "falsos_negativos": 33,
+      "personas": 19802,
+      "clusters": 19807,
+      "personas_resueltas_perfectamente": 0.9987
+    }
+  },
+  "barrido_umbral": [
+    {
+      "umbral": 0.5,
+      "precision": 0.9996,
+      "recall": 0.9995,
+      "f1": 0.9995,
+      "falsos_positivos": 27,
+      "falsos_negativos": 31
+    },
+    {
+      "umbral": 0.8,
+      "precision": 0.9996,
+      "recall": 0.9994,
+      "f1": 0.9995,
+      "falsos_positivos": 27,
+      "falsos_negativos": 40
+    },
+    {
+      "umbral": 0.9,
+      "precision": 0.9996,
+      "recall": 0.9993,
+      "f1": 0.9995,
+      "falsos_positivos": 23,
+      "falsos_negativos": 43
+    },
+    {
+      "umbral": 0.95,
+      "precision": 0.9996,
+      "recall": 0.9992,
+      "f1": 0.9994,
+      "falsos_positivos": 23,
+      "falsos_negativos": 47
+    },
+    {
+      "umbral": 0.99,
+      "precision": 0.9996,
+      "recall": 0.9991,
+      "f1": 0.9994,
+      "falsos_positivos": 23,
+      "falsos_negativos": 57
+    },
+    {
+      "umbral": 0.999,
+      "precision": 0.9996,
+      "recall": 0.997,
+      "f1": 0.9983,
+      "falsos_positivos": 23,
+      "falsos_negativos": 186
+    }
+  ],
+  "recall_por_error": [
+    {
+      "error": "fecha_anio",
+      "pares": 1352,
+      "recall": 0.9852
+    },
+    {
+      "error": "nombre_typo",
+      "pares": 4283,
+      "recall": 0.9949
+    },
+    {
+      "error": "ced_faltante",
+      "pares": 5284,
+      "recall": 0.996
+    },
+    {
+      "error": "ced_transposicion",
+      "pares": 2374,
+      "recall": 0.9962
+    },
+    {
+      "error": "ced_digito",
+      "pares": 1104,
+      "recall": 0.9964
+    },
+    {
+      "error": "nombre_incompleto",
+      "pares": 9561,
+      "recall": 0.9975
+    },
+    {
+      "error": "mudanza",
+      "pares": 3283,
+      "recall": 0.9982
+    },
+    {
+      "error": "nombre_orden",
+      "pares": 2555,
+      "recall": 0.9988
+    },
+    {
+      "error": "telefono_distinto",
+      "pares": 18646,
+      "recall": 0.999
+    },
+    {
+      "error": "fecha_dia_mes",
+      "pares": 986,
+      "recall": 0.999
+    },
+    {
+      "error": "direccion_distinta",
+      "pares": 24709,
+      "recall": 0.9991
+    },
+    {
+      "error": "ced_sin_cero",
+      "pares": 1377,
+      "recall": 1.0
+    },
+    {
+      "error": "sin_error",
+      "pares": 17138,
+      "recall": 1.0
+    }
+  ],
+  "falsos_positivos_por_relacion": [
+    {
+      "relacion": "gemelos",
+      "pares_de_personas_fusionadas": 7
+    }
+  ],
+  "exactitud_golden": {
+    "golden_evaluados": 19807,
+    "golden_sin_cedula_en_fuentes": 87,
+    "cedula_correcta": 0.9956,
+    "cedula_correcta_si_hay": 1.0,
+    "nombre_correcto": 0.9882,
+    "fecha_correcta": 0.9981,
+    "registro_completo_correcto": 0.9835
+  }
+}

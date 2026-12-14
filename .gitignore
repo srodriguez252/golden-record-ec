@@ -6,4 +6,3 @@ __pycache__/
 *.duckdb
 *.duckdb.wal
 *.egg-info/
-reportes/
